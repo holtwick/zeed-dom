@@ -22,7 +22,7 @@ zeed-dom does not aim to be a complete browser DOM. It covers what static conten
 npm i zeed-dom
 ```
 
-Requires Node.js 22 or later, Bun, or any modern browser.
+Requires Node.js 22.12 or later, Bun, or any modern browser.
 
 ```ts
 import { parseHTML, serializeMarkdown } from 'zeed-dom'

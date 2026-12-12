@@ -4,9 +4,13 @@ All notable changes to zeed-dom. For versions up to 0.17.7 see the [GitHub relea
 
 ## 0.21.0
 
-### Changed: Node.js 22 or newer
+### Changed: Node.js 22.12 or newer
 
-zeed-dom requires Node.js 22 or newer, `engines` said Node.js 18 before. Node.js 18 and 20 have reached their end of life and no longer get security updates. Bun and browsers are not affected.
+zeed-dom requires Node.js 22.12 or newer, `engines` said Node.js 18 before. Node.js 18 and 20 have reached their end of life and no longer get security updates. The dependency css-what 8 ships only as an ES module, so `require('zeed-dom')` depends on `require()` of ES modules, which Node.js supports without a flag from 22.12 on. Tools that load CommonJS without this support, for example older Jest setups, have to use `import` instead. Bun and browsers are not affected.
+
+### Security: deeply nested selectors no longer overflow the stack
+
+`querySelector()`, `querySelectorAll()` and `matches()` threw `RangeError: Maximum call stack size exceeded` for selectors nested a few thousand levels deep, such as `:is(:is(…))`. The cause was the selector parser css-what ([GHSA-2xp8-p559-r942](https://github.com/fb55/css-what/security/advisories/GHSA-2xp8-p559-r942)), which is updated from 7.0.0 to 8.1.0. Update if selectors come from untrusted input.
 
 ### Security: untrusted HTML can no longer inject markup
 

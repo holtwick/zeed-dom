@@ -26,7 +26,7 @@ jobs:
       # The oldest Node version the package supports, see `engines`
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.x
+          node-version: 22.12.0
       - name: Load the build on Node 22
         run: |
           node -e "const d = require('./dist/index.node.cjs'); if (!d.parseHTML) process.exit(1)"
