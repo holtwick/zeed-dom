@@ -15,7 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Build tools (vite, vitest, tsdown) need Node 22.18+
       - uses: actions/setup-node@v4
         with:
           node-version: 24.x
@@ -23,15 +22,13 @@ jobs:
       - run: npm test
       - run: npm run build
 
-      # The oldest Node version the package supports, see `engines`
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22.12.0
-      - name: Load the build on Node 22
+      # Load the build by package name, with import and with require() of ESM
+      - name: Load the build
         run: |
-          node -e "const d = require('./dist/index.node.cjs'); if (!d.parseHTML) process.exit(1)"
-          node -e "const j = require('./jsx-runtime/index.cjs'); if (!j.jsx) process.exit(1)"
-          node --input-type=module -e "const d = await import('./dist/index.node.js'); const j = await import('./jsx-runtime/index.js'); if (!d.parseHTML || !j.jsx) process.exit(1)"
+          mkdir -p /tmp/smoke/node_modules && ln -s "$PWD" /tmp/smoke/node_modules/zeed-dom
+          cd /tmp/smoke
+          node -e "const d = require('zeed-dom'); const j = require('zeed-dom/jsx-runtime'); const s = require('zeed-dom/strict/jsx-runtime'); if (d.parseHTML('<p class=a>x</p>').querySelector('p.a')?.tagName !== 'P' || !j.jsx || !s.jsx) process.exit(1)"
+          node --input-type=module -e "const d = await import('zeed-dom'); const j = await import('zeed-dom/jsx-runtime'); if (d.parseHTML('<p class=a>x</p>').querySelector('p.a')?.tagName !== 'P' || !j.jsx) process.exit(1)"
 
   bun:
     runs-on: ubuntu-latest
@@ -48,7 +45,7 @@ jobs:
       - run: npm run build
       - name: Load the build with Bun
         run: |
-          bun -e "const d = require('./dist/index.node.cjs'); if (!d.parseHTML) process.exit(1)"
+          bun -e "const d = require('./dist/index.node.js'); if (!d.parseHTML) process.exit(1)"
           bun -e "const d = await import('./dist/index.node.js'); const j = await import('./jsx-runtime/index.js'); if (!d.parseHTML || !j.jsx) process.exit(1)"
 
   browser:

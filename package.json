@@ -25,34 +25,29 @@
     ".": {
       "types": "./dist/index.node.d.ts",
       "browser": "./dist/index.browser.js",
-      "require": "./dist/index.browser.cjs",
       "node": "./dist/index.node.js",
       "default": "./dist/index.browser.js"
     },
     "./jsx-runtime": {
       "types": "./jsx-runtime/index.d.ts",
       "browser": "./jsx-runtime/index.js",
-      "import": "./jsx-runtime/index.js",
-      "require": "./jsx-runtime/index.cjs"
+      "default": "./jsx-runtime/index.js"
     },
     "./jsx-dev-runtime": {
       "types": "./jsx-runtime/index.d.ts",
       "browser": "./jsx-runtime/index.js",
-      "import": "./jsx-runtime/index.js",
-      "require": "./jsx-runtime/index.cjs"
+      "default": "./jsx-runtime/index.js"
     },
     "./strict/jsx-runtime": {
       "types": "./dist/jsx-runtime-strict.d.ts",
-      "import": "./dist/jsx-runtime-strict.js",
-      "require": "./dist/jsx-runtime-strict.cjs"
+      "default": "./dist/jsx-runtime-strict.js"
     },
     "./strict/jsx-dev-runtime": {
       "types": "./dist/jsx-runtime-strict.d.ts",
-      "import": "./dist/jsx-runtime-strict.js",
-      "require": "./dist/jsx-runtime-strict.cjs"
+      "default": "./dist/jsx-runtime-strict.js"
     }
   },
-  "main": "dist/index.node.cjs",
+  "main": "dist/index.node.js",
   "module": "dist/index.browser.js",
   "types": "dist/index.node.d.ts",
   "typings": "dist/index.node.d.ts",
@@ -61,7 +56,7 @@
     "jsx-runtime"
   ],
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "build": "npm run clean && npm run build:tsdown",
@@ -86,7 +81,7 @@
   },
   "dependencies": {
     "css-what": "^8.1.0",
-    "entities": "^6.0.1"
+    "entities": "^9.0.0"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",

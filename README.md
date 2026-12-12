@@ -12,7 +12,7 @@ Parses real-world pages several times faster than linkedom, happy-dom and jsdom,
 - 📝 **Serializers**: HTML, XML, Markdown, plain text, pretty printed HTML
 - 🔒 **Safe HTML**: reduce untrusted HTML to allowed tags, attributes and URLs
 - 🛡 **Robust**: no recursion and linear time, so no input can block the event loop or overflow the stack
-- 🦾 **TypeScript**: full typings, ESM and CommonJS
+- 🦾 **TypeScript**: full typings, ES modules
 
 zeed-dom does not aim to be a complete browser DOM. It covers what static content, SSR and offline DOM manipulation need, and where it differs from a browser it moves towards what the browser does.
 
@@ -22,7 +22,7 @@ zeed-dom does not aim to be a complete browser DOM. It covers what static conten
 npm i zeed-dom
 ```
 
-Requires Node.js 22.12 or later, Bun, or any modern browser.
+Requires Node.js 24 or later, Bun, or any modern browser. The package ships only ES modules, `require()` works in Node.js 24 and Bun as well.
 
 ```ts
 import { parseHTML, serializeMarkdown } from 'zeed-dom'

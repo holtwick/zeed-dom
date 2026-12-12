@@ -7,16 +7,9 @@ export default defineConfig({
     'src/jsx-runtime.ts',
     'src/jsx-runtime-strict.ts',
   ],
-  format: ['esm', 'cjs'],
+  format: ['esm'],
   dts: true,
   sourcemap: true,
   clean: true,
-  outExtensions: ({ format }) => ({
-    js: format === 'es'
-      ? '.js'
-      : '.cjs',
-    dts: format === 'es'
-      ? '.d.ts'
-      : '.d.cts',
-  }),
+  outExtensions: () => ({ js: '.js', dts: '.d.ts' }),
 })
