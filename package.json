@@ -64,6 +64,7 @@
     "build:tsdown": "tsdown",
     "check": "tsc --noEmit -p tsconfig.json",
     "clean": "rm -rf dist",
+    "coverage:badge": "tsx test/coverage-badge.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "perf": "tsx test/files-bench.ts",

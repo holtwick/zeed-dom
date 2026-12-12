@@ -147,6 +147,21 @@ describe('security', () => {
       ])
     })
 
+    it('parses style declarations without name or with an open url(', () => {
+      expect(parseStyleDeclarations(':red; color: blue')).toEqual([
+        ['color', 'blue'],
+      ])
+      // Without `)`, or with a line break before it, `;` ends the value
+      expect(parseStyleDeclarations('background: url(a;b; color: red')).toEqual([
+        ['background', 'url(a'],
+        ['color', 'red'],
+      ])
+      expect(parseStyleDeclarations('background: url(a\n;b) x; color: red')).toEqual([
+        ['background', 'url(a'],
+        ['color', 'red'],
+      ])
+    })
+
     it('serializes Markdown with long runs of whitespace in linear time', () => {
       const started = performance.now()
       serializeMarkdown(parseHTML(`<b>a${' '.repeat(200_000)}b</b><ul><li>${'\n'.repeat(200_000)}x</li></ul>`))

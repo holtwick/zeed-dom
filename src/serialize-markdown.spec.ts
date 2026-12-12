@@ -285,3 +285,10 @@ describe('serialize markdown fixes', () => {
       .toBe('| A | B |\n| --- | --- |\n| 1 | 2\\|3 |\n')
   })
 })
+
+describe('serialize markdown data urls', () => {
+  it('keeps only images from data urls', () => {
+    const doc = parseHTML('<p><a href="data:text/html,<script>x</script>">click</a> <a href=" DATA:image/png;base64,AA">image link</a></p><p><img alt="ok" src="data:image/png;base64,AA"><img alt="bad" src="data:text/html,x"><img alt="space" src=" data:image/png;base64,AA"></p>')
+    expect(serializeMarkdown(doc)).toBe('click image link\n\n![ok](data:image/png;base64,AA)![space](data:image/png;base64,AA)\n')
+  })
+})

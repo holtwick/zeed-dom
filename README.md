@@ -1,6 +1,6 @@
 # 🌱 zeed-dom
 
-[![npm](https://img.shields.io/npm/v/zeed-dom)](https://www.npmjs.com/package/zeed-dom) [![CI](https://github.com/holtwick/zeed-dom/actions/workflows/main.yml/badge.svg)](https://github.com/holtwick/zeed-dom/actions/workflows/main.yml) [![license](https://img.shields.io/npm/l/zeed-dom)](LICENSE)
+[![npm](https://img.shields.io/npm/v/zeed-dom)](https://www.npmjs.com/package/zeed-dom) [![CI](https://github.com/holtwick/zeed-dom/actions/workflows/main.yml/badge.svg)](https://github.com/holtwick/zeed-dom/actions/workflows/main.yml) [![coverage](https://img.shields.io/badge/coverage-97%25-brightgreen)](vitest.config.ts) [![license](https://img.shields.io/npm/l/zeed-dom)](LICENSE)
 
 > **A lightweight offline DOM for Node.js, Bun and browsers: HTML parser, CSS selectors, JSX and serializers to HTML, XML, Markdown, plain text and safe HTML.**
 

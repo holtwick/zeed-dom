@@ -11,7 +11,6 @@ const COMBINATORS = new Set([
   'descendant',
   'child',
   'sibling',
-  'general',
   'adjacent',
   'parent',
   'column-combinator',
@@ -155,8 +154,7 @@ function matchRule(el: VElement | null, ruleParts: any[], idx: number): boolean 
         while (parent && parent.nodeType !== 1) parent = parent.parentNode
         return !!parent && matchRuleMemo(parent, ruleParts, idx - 1)
       }
-      case 'sibling':
-      case 'general': // general sibling combinator (~)
+      case 'sibling': // `~`
         return matchChain(el, ruleParts, idx - 1, memo.siblings, false)
       case 'adjacent': {
         let prev = el.previousSibling
@@ -197,8 +195,6 @@ function matchSimple(element: VElement, part: any): boolean {
       case 'any': return !!attrValue?.includes(value)
       case 'hyphen': // [attr|=val]
         return attrValue === value || !!attrValue?.startsWith(`${value}-`)
-      case 'contains': // [attr*=val]
-        return !!attrValue?.includes(value)
       default: return false
     }
   }
