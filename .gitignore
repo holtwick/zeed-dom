@@ -9,3 +9,5 @@ coverage
 Icon?
 *.cpuprofile
 .Trash/
+.vitest/attachments/
+default.profraw

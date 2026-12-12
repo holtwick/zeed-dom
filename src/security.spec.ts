@@ -193,9 +193,12 @@ describe('security', () => {
       expect(doc.querySelector(`p${'.a'.repeat(20_000)}.b`)).toBeUndefined()
     })
 
-    it('matches long selectors against deep trees in polynomial time', () => {
+    it('matches long selectors against deep trees in polynomial time', { timeout: 20_000 }, () => {
       // Memoized only for the first 30 parts before, which made `span` and
-      // 20 `div`s take seconds on 60 levels, and more grew exponentially
+      // 20 `div`s take seconds on 60 levels, and more grew exponentially.
+      // About 150 ms alone, but 2 to 4 s with coverage or in a browser run
+      // with three engines in parallel. Exponential matching would not
+      // finish at all, so the generous budget still catches it.
       const started = performance.now()
       const doc = parseHTML(`${'<div>'.repeat(2000)}<p>x</p>`)
       expect(doc.querySelectorAll(`span ${'div '.repeat(255)}div`).length).toBe(0)
@@ -203,7 +206,7 @@ describe('security', () => {
       expect(doc.querySelectorAll(`${'div '.repeat(256)}div`).length).toBe(1744)
       expect(doc.querySelector(`${'div > '.repeat(256)}p`)?.tagName).toBe('P')
       expect(() => doc.querySelector(`${'div '.repeat(257)}p`)).toThrow(SyntaxError)
-      expect(performance.now() - started).toBeLessThan(2000)
+      expect(performance.now() - started).toBeLessThan(10_000)
     })
   })
 })

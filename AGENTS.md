@@ -11,6 +11,7 @@ zeed-dom is a lightweight offline DOM for Node.js, Bun and browsers: HTML/XML pa
 ## Commands
 
 - `pnpm test` runs the suite on Node.js, `pnpm test:bun` on Bun, `pnpm test:browser` in Chromium, Firefox and WebKit.
+- `pnpm test:release` runs everything before a release, the release script calls it before merging into master: type check, lint, the suite on Node.js, Bun and in the browsers, and the build.
 - `pnpm check` type checks, `pnpm lint` / `pnpm lint:fix` runs ESLint (`@antfu/eslint-config`).
 - `pnpm coverage:badge` writes the line coverage of the last `pnpm test` into the badge in README.md.
 - `pnpm perf:compare` regenerates the benchmark numbers in PERFORMANCE.md.

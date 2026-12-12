@@ -12,6 +12,13 @@ async function referenceDocument(): Promise<Document> {
     return window.document
   // Variable specifier, so the browser build doesn't try to bundle jsdom
   const name = 'jsdom'
+  // jsdom 31.2 adds undici's decompress interceptor, which the undici built
+  // into Bun lacks. A document from a string fetches nothing, so a no-op does.
+  if ('Bun' in globalThis) {
+    const undici = 'undici'
+    const { interceptors } = await import(/* @vite-ignore */ undici)
+    interceptors.decompress ??= () => (dispatch: any) => dispatch
+  }
   const { JSDOM } = await import(/* @vite-ignore */ name)
   return new JSDOM('<!DOCTYPE html><html><body></body></html>').window.document
 }
