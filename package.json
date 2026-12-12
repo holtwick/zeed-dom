@@ -85,7 +85,7 @@
     "watch": "npm run build:tsdown -- --watch"
   },
   "dependencies": {
-    "css-what": "^7.0.0",
+    "css-what": "^8.1.0",
     "entities": "^6.0.1"
   },
   "devDependencies": {
