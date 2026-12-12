@@ -52,6 +52,25 @@ describe('css selectors', () => {
     expect(texts('p:not(.a)')).toEqual(['2'])
   })
 
+  it('should match :is() and :where()', () => {
+    expect(texts(':is(h1, span)')).toEqual(['T', '3'])
+    expect(texts('p:is(.a, .c)')).toEqual(['1'])
+    expect(texts('#root > :where(p.b, [lang])')).toEqual(['T', '2'])
+    expect(texts('li:is(:first-child, :nth-child(3))')).toEqual(['i1', 'i3'])
+    expect(texts(':is(ul, div) > p:not(:is(.a))')).toEqual(['2'])
+    expect(texts('p:not(:not(.a))')).toEqual(['1'])
+    expect(doc.querySelector('#root')?.matches(':where(div.box)')).toBe(true)
+  })
+
+  it('should not match selectors with combinators inside :is() and :not()', () => {
+    // Not supported yet, no match is better than a wrong one: `p:not(body p)`
+    // matched every `p` before
+    expect(texts('p:is(#root p)')).toEqual([])
+    expect(texts('p:is(.a, #root p)')).toEqual(['1'])
+    expect(texts('p:not(#root p)')).toEqual([])
+    expect(texts('p:not(.x p)')).toEqual([])
+  })
+
   it('should not match unsupported pseudo classes', () => {
     expect(texts('p:hover')).toEqual([])
   })

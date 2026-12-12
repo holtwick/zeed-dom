@@ -2,7 +2,7 @@ import { escapeHTML } from './encoding'
 import { hFactory } from './h'
 import { htmlVDOM, xmlVDOM } from './html'
 import { parseStyleDeclarations } from './style'
-import { matchSelector } from './vcss'
+import { createSelectorMatcher, matchSelector } from './vcss'
 
 // For node debugging
 const inspect = Symbol.for('nodejs.util.inspect.custom')
@@ -563,12 +563,14 @@ export class VNodeQuery extends VNode {
   }
 
   querySelectorAll(selector: any) {
-    return this.flatten().filter(e => e.matches(selector))
+    // One matcher for all elements, it remembers which parts failed for which
+    // ancestors, which made deep trees quadratic before
+    return this.flatten().filter(createSelectorMatcher(selector))
   }
 
   querySelector(selector: string) {
     // Stops at the first match instead of collecting all elements first
-    return this._findElement(e => e.matches(selector))
+    return this._findElement(createSelectorMatcher(selector))
   }
 
   getElementsByName(name: string) {

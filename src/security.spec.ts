@@ -161,5 +161,34 @@ describe('security', () => {
       expect(doc.querySelectorAll('div div div div div').length).toBe(496)
       expect(performance.now() - started).toBeLessThan(2000)
     })
+
+    it('rejects deeply nested selectors instead of overflowing the stack', () => {
+      const doc = parseHTML('<p class="a">x</p>')
+      const nested = (n: number) => `${':not('.repeat(n)}.b${')'.repeat(n)}`
+      expect(doc.querySelector(nested(32))).toBeUndefined()
+      expect(doc.querySelector(nested(31))?.tagName).toBe('P')
+      expect(() => doc.querySelector(nested(33))).toThrow(SyntaxError)
+      expect(() => doc.querySelector(nested(20_000))).toThrow(SyntaxError)
+      expect(() => doc.querySelector(`${':is('.repeat(20_000)}p${')'.repeat(20_000)}`)).toThrow(SyntaxError)
+    })
+
+    it('matches long compound selectors without recursion', () => {
+      const doc = parseHTML('<p class="a">x</p>')
+      expect(doc.querySelector(`p${'.a'.repeat(20_000)}`)?.tagName).toBe('P')
+      expect(doc.querySelector(`p${'.a'.repeat(20_000)}.b`)).toBeUndefined()
+    })
+
+    it('matches long selectors against deep trees in polynomial time', () => {
+      // Memoized only for the first 30 parts before, which made `span` and
+      // 20 `div`s take seconds on 60 levels, and more grew exponentially
+      const started = performance.now()
+      const doc = parseHTML(`${'<div>'.repeat(2000)}<p>x</p>`)
+      expect(doc.querySelectorAll(`span ${'div '.repeat(255)}div`).length).toBe(0)
+      expect(doc.querySelectorAll(`span ${'div ~ '.repeat(255)}div`).length).toBe(0)
+      expect(doc.querySelectorAll(`${'div '.repeat(256)}div`).length).toBe(1744)
+      expect(doc.querySelector(`${'div > '.repeat(256)}p`)?.tagName).toBe('P')
+      expect(() => doc.querySelector(`${'div '.repeat(257)}p`)).toThrow(SyntaxError)
+      expect(performance.now() - started).toBeLessThan(2000)
+    })
   })
 })
