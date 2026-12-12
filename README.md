@@ -1,22 +1,23 @@
 # 🌱 zeed-dom
 
-[![npm](https://img.shields.io/npm/v/zeed-dom)](https://www.npmjs.com/package/zeed-dom) [![CI](https://github.com/holtwick/zeed-dom/actions/workflows/main.yml/badge.svg)](https://github.com/holtwick/zeed-dom/actions/workflows/main.yml) [![coverage](https://img.shields.io/badge/coverage-97%25-brightgreen)](vitest.config.ts) [![license](https://img.shields.io/npm/l/zeed-dom)](LICENSE)
+[![npm](https://img.shields.io/npm/v/zeed-dom)](https://www.npmjs.com/package/zeed-dom) [![downloads](https://img.shields.io/npm/dm/zeed-dom)](https://www.npmjs.com/package/zeed-dom) [![CI](https://github.com/holtwick/zeed-dom/actions/workflows/main.yml/badge.svg)](https://github.com/holtwick/zeed-dom/actions/workflows/main.yml) [![coverage](https://img.shields.io/badge/coverage-97%25-brightgreen)](vitest.config.ts) [![ESM only](https://img.shields.io/badge/module-ESM%20only-blue)](CHANGELOG.md#changed-es-modules-only-nodejs-24-or-newer) [![node](https://img.shields.io/node/v/zeed-dom)](package.json) [![types](https://img.shields.io/npm/types/zeed-dom)](src/index.node.ts) [![license](https://img.shields.io/npm/l/zeed-dom)](LICENSE)
 
 > **A lightweight offline DOM for Node.js, Bun and browsers: HTML parser, CSS selectors, JSX and serializers to HTML, XML, Markdown, plain text and safe HTML.**
 
-Parses real-world pages several times faster than linkedom, happy-dom and jsdom, stays linear on hostile input, and has only two small dependencies. Made for server-side rendering, static site generation, post-processing HTML, and cleaning up user content.
+On 258 real-world pages it parses 4 times faster than linkedom and 26 times faster than jsdom, parsing time grows linearly even with hostile input, and it has two small dependencies (css-what and entities). Made for server-side rendering, static site generation, post-processing HTML, and cleaning up user content. [tiptap 2](https://tiptap.dev) renders and parses HTML on the server with zeed-dom (`generateHTML` and `generateJSON` in `@tiptap/html`).
 
-- ⚡️ **Fast**: parsing and serialization several times faster than the alternatives, see [Performance](#-performance)
+- ⚡️ **Fast**: parsing and serialization, numbers in [Performance](#-performance)
+- ✍️ **tiptap and ProseMirror**: `DOMSerializer` and `DOMParser` work on zeed-dom, the test suite runs the real tiptap code
 - 🔍 **CSS selectors**: `querySelector`, `querySelectorAll`, `matches` and the `.handle()` helper
 - 🧩 **JSX**: build HTML strings or a DOM tree with JSX/TSX, no React needed
 - 📝 **Serializers**: HTML, XML, Markdown, plain text, pretty printed HTML
 - 🔒 **Safe HTML**: reduce untrusted HTML to allowed tags, attributes and URLs
-- 🛡 **Robust**: no recursion and linear time, so no input can block the event loop or overflow the stack
-- 🦾 **TypeScript**: full typings, ES modules
+- 🛡 **Hostile input**: no recursion and linear time, so no input can block the event loop or overflow the stack
+- 🦾 **TypeScript**: full typings, ES modules only
 
 zeed-dom does not aim to be a complete browser DOM. It covers what static content, SSR and offline DOM manipulation need, and where it differs from a browser it moves towards what the browser does.
 
-## 🚀 Get Started
+## 🚀 Get started
 
 ```sh
 npm i zeed-dom
@@ -232,9 +233,9 @@ declare namespace JSX {
 
 ### Tips
 
-- Use a double underscore for namespaces: `<xhtml__link />` → `<xhtml:link />`
+- Use a double underscore for namespaces: `<xhtml__link />` renders as `<xhtml:link />`
 - `CDATA` inserts raw data: `<div>{CDATA(yourRawData)}</div>`
-- `style` can be an object: `<span style={{ backgroundColor: 'red' }} />` → `<span style="background-color:red"></span>`
+- `style` can be an object: `<span style={{ backgroundColor: 'red' }} />` renders as `<span style="background-color:red"></span>`
 
 ### ⚠️ Untrusted text in `html()` and JSX
 
@@ -258,10 +259,9 @@ It returns an `HTMLString` (a `String` object), use `String(result)` or `` `${re
 
 ## 🚦 Performance
 
-- **Fast parsing**: zeed-dom parses real-world pages several times faster than linkedom, happy-dom and jsdom. It does not follow the HTML specification for broken markup, which is part of the reason.
-- **Fast with ProseMirror and tiptap**: building documents with `appendChild` and serializing them with ProseMirror's `DOMSerializer` is on par with or faster than the alternatives.
-- **Safe for user input**: parsing is linear in the length of the input, nesting is limited to 512 levels like in Chrome, and tree walks don't recurse, so no input can block the event loop for long or overflow the call stack.
-- **Node.js and Bun**: measured on both runtimes.
+zeed-dom does not follow the HTML specification for broken markup, which is part of why it parses faster. ProseMirror's `DOMSerializer` and `DOMParser`, which tiptap uses for `generateHTML` and `generateJSON`, run 1.5 to 18 times faster than with the other libraries (the `DOMParser` numbers are in [PERFORMANCE.md](PERFORMANCE.md#comparison)).
+
+Parsing time is linear in the length of the input, nesting is limited to 512 levels like in Chrome, and tree walks don't recurse, so untrusted HTML can neither block the event loop for long nor overflow the call stack.
 
 <!-- perf-summary:start -->
 
@@ -289,14 +289,21 @@ The same test suite runs on Node.js (`npm test`), Bun (`npm run test:bun`) and i
 
 - **Golden files**: the rendered HTML, Markdown, plaintext, safe HTML and text content of 258 real-world pages in `files/` are compared to a snapshot, so output changes can't slip in unnoticed.
 - **Differential tests**: random well-formed HTML is parsed by zeed-dom and by a real DOM (the browser's or jsdom) and the trees must match. Random sequences of `appendChild`, `insertBefore`, `replaceWith`, `replaceChildren` and other mutations must give the same trees as the real DOM.
+- **tiptap**: `generateHTML` and `generateJSON` of `@tiptap/html` with the common extensions run against the current sources and are compared to the browser DOM or jsdom.
 - **Timing checks** for hostile input, so a regression to quadratic time fails the suite.
 
-Security issues: see [SECURITY.md](SECURITY.md).
+Before a release `npm run test:release` runs the type check, lint, all three test runs and the build.
 
-## 🔗 Related Projects
+To report a security issue, see [SECURITY.md](SECURITY.md).
 
-- [zeed](https://github.com/holtwick/zeed) – Foundation library
-- [zerva](https://github.com/holtwick/zerva) – Event-driven server
+## 📦 Examples
+
+[examples/](examples/) has small projects for the [VDOM with `h` and classic JSX](examples/basic/), the [automatic JSX runtime](examples/auto-jsx/) and [`handleHTMLFile`](examples/handle-html/).
+
+## 🔗 Related projects
+
+- [zeed](https://github.com/holtwick/zeed): foundation library
+- [zerva](https://github.com/holtwick/zerva): event-driven server
 
 ## License
 
