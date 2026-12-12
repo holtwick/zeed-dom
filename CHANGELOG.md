@@ -4,9 +4,21 @@ All notable changes to zeed-dom. For versions up to 0.17.7 see the [GitHub relea
 
 ## 0.21.0
 
-### Changed: Node.js 22 or newer
+### Changed: ES modules only, Node.js 24 or newer
 
-zeed-dom requires Node.js 22 or newer, `engines` said Node.js 18 before. Node.js 18 and 20 have reached their end of life and no longer get security updates. Bun and browsers are not affected.
+zeed-dom ships only ES modules and requires Node.js 24 or newer, `engines` said Node.js 18 before. The CommonJS builds (`dist/*.cjs`, `jsx-runtime/index.cjs`) are gone. Node.js 18 and 20 have reached their end of life, and the dependencies css-what 8 and entities 9 ship only as ES modules anyway. `require('zeed-dom')` still works in Node.js 24 and Bun, which load ES modules with `require()`. Tools that load CommonJS without this support, for example older Jest setups, have to use `import` instead. Browsers and bundlers are not affected.
+
+### Security: hostile selectors no longer overflow the stack or hang
+
+`querySelector()`, `querySelectorAll()` and `matches()` could be stopped by a selector from untrusted input. Update if selectors come from users or other sites.
+
+- Selectors nested a few thousand levels deep, such as `:is(:is(…))`, threw `RangeError: Maximum call stack size exceeded` in the selector parser css-what ([GHSA-2xp8-p559-r942](https://github.com/fb55/css-what/security/advisories/GHSA-2xp8-p559-r942)), which is updated from 7.0.0 to 8.1.0. css-what 8 is an ES module only, see the change to Node.js 24 above. With css-what 8 the same overflow happened when matching `:not(:not(…))`. `:not()`, `:is()` and `:where()` nested more than 32 levels deep now throw a `SyntaxError`, as do selectors with more than 256 combinators, like `div div div …`.
+- A compound selector with thousands of parts, such as `p.a.a.a…`, overflowed the stack. It is matched in a loop now.
+- Selectors with more than about 15 combinators took time exponential in their length on deep trees: `span` followed by 20 `div`s took 4 seconds on 60 nested `div`s. The time is now polynomial, and `querySelectorAll()` no longer repeats the work for every element. It is about three times as fast on the real-world pages of the test suite.
+
+### New: `:is()` and `:where()`
+
+Selectors support `:is()` and `:where()`, for example `:is(h1, h2) > a` or `li:is(:first-child, .active)`. Selectors with a combinator inside `:is()`, `:where()` and `:not()`, like `:is(nav a)`, are not supported and never match. Before, `p:not(body p)` matched every `p`.
 
 ### Security: untrusted HTML can no longer inject markup
 

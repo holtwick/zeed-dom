@@ -170,3 +170,25 @@ describe('safe html fixes', () => {
     expect(serializeSafeHTML(parseHTML('<img src="cid:logo" alt="a">'))).toBe('<img src="cid:logo" alt="a">')
   })
 })
+
+describe('safe html url schemes', () => {
+  const links = '<a href="https://a.de">1</a><a href="HTTP://b.de">2</a><a href="mailto:x@y.de">3</a><a href="/rel">4</a><img src="cid:img"><img src="data:image/png;base64,AA">'
+
+  it('keeps only the allowed schemes, case insensitive', () => {
+    expect(safeHTML(links, {
+      allowedUrlSchemes: ['HTTPS:', 'mailto:'],
+    })).toBe(
+      '<a href="https://a.de" rel="noopener noreferrer" target="_blank">1</a>2<a href="mailto:x@y.de" rel="noopener noreferrer" target="_blank">3</a><a href="/rel" rel="noopener noreferrer" target="_blank">4</a><img src="data:image/png;base64,AA">',
+    )
+  })
+
+  it('drops relative URLs and data images when asked', () => {
+    expect(safeHTML(links, {
+      allowedUrlSchemes: ['https:'],
+      allowRelativeUrls: false,
+      allowDataImages: false,
+    })).toBe(
+      '<a href="https://a.de" rel="noopener noreferrer" target="_blank">1</a>234',
+    )
+  })
+})

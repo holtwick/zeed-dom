@@ -14,6 +14,11 @@ export default defineConfig({
   test: {
     include: ['./src/**/*.{client,test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     globals: true,
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      // `json-summary` for `pnpm coverage:badge`
+      reporter: ['text', 'html', 'json-summary'],
+    },
     alias: [
       { find: '@/', replacement: `${resolve(process.cwd(), 'src')}/` },
       // @tiptap/html imports `zeed-dom`; point it at the sources so

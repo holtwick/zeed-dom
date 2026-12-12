@@ -1,5 +1,5 @@
 import { playwright } from '@vitest/browser-playwright'
-import { defineConfig, mergeConfig } from 'vitest/config'
+import { configDefaults, defineConfig, mergeConfig } from 'vitest/config'
 import baseConfig from './vitest.config'
 
 // Runs the same specs in real browsers: `npm run test:browser`
@@ -12,6 +12,8 @@ export default mergeConfig(baseConfig, defineConfig({
     exclude: ['@tiptap/html'],
   },
   test: {
+    // `handleHTMLFile` reads and writes files, there is no `node:fs` in browsers
+    exclude: [...configDefaults.exclude, 'src/node.spec.ts'],
     browser: {
       enabled: true,
       headless: true,

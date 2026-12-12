@@ -56,3 +56,16 @@ describe('strict jsx-runtime', () => {
     expect(String(s)).toBe('<ul><li>&lt;img src=x onerror=alert(1)&gt;</li><li>b</li>c</ul>')
   })
 })
+
+describe('strict jsx runtime', () => {
+  it('calls function components with their props', () => {
+    const Label = (props: any) => jsx('b', { children: props.text })
+    expect(String(jsx(Label, { text: evil }))).toBe('<b>&lt;img src=x onerror=alert(1)&gt;</b>')
+    expect(String(jsx(Label, null))).toBe('<b></b>')
+  })
+
+  it('renders elements without children', () => {
+    expect(String(jsx('br', null))).toBe('<br>')
+    expect(String(jsx('hr', { class: 'x' }))).toBe('<hr class="x">')
+  })
+})

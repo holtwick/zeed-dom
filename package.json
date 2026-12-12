@@ -1,7 +1,7 @@
 {
   "name": "zeed-dom",
   "type": "module",
-  "version": "0.20.4",
+  "version": "0.21.0",
   "description": "🌱 Lightweight offline DOM",
   "author": {
     "name": "Dirk Holtwick",
@@ -25,34 +25,29 @@
     ".": {
       "types": "./dist/index.node.d.ts",
       "browser": "./dist/index.browser.js",
-      "require": "./dist/index.browser.cjs",
       "node": "./dist/index.node.js",
       "default": "./dist/index.browser.js"
     },
     "./jsx-runtime": {
       "types": "./jsx-runtime/index.d.ts",
       "browser": "./jsx-runtime/index.js",
-      "import": "./jsx-runtime/index.js",
-      "require": "./jsx-runtime/index.cjs"
+      "default": "./jsx-runtime/index.js"
     },
     "./jsx-dev-runtime": {
       "types": "./jsx-runtime/index.d.ts",
       "browser": "./jsx-runtime/index.js",
-      "import": "./jsx-runtime/index.js",
-      "require": "./jsx-runtime/index.cjs"
+      "default": "./jsx-runtime/index.js"
     },
     "./strict/jsx-runtime": {
       "types": "./dist/jsx-runtime-strict.d.ts",
-      "import": "./dist/jsx-runtime-strict.js",
-      "require": "./dist/jsx-runtime-strict.cjs"
+      "default": "./dist/jsx-runtime-strict.js"
     },
     "./strict/jsx-dev-runtime": {
       "types": "./dist/jsx-runtime-strict.d.ts",
-      "import": "./dist/jsx-runtime-strict.js",
-      "require": "./dist/jsx-runtime-strict.cjs"
+      "default": "./dist/jsx-runtime-strict.js"
     }
   },
-  "main": "dist/index.node.cjs",
+  "main": "dist/index.node.js",
   "module": "dist/index.browser.js",
   "types": "dist/index.node.d.ts",
   "typings": "dist/index.node.d.ts",
@@ -61,7 +56,7 @@
     "jsx-runtime"
   ],
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "build": "npm run clean && npm run build:tsdown",
@@ -69,6 +64,7 @@
     "build:tsdown": "tsdown",
     "check": "tsc --noEmit -p tsconfig.json",
     "clean": "rm -rf dist",
+    "coverage:badge": "tsx test/coverage-badge.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "perf": "tsx test/files-bench.ts",
@@ -85,8 +81,8 @@
     "watch": "npm run build:tsdown -- --watch"
   },
   "dependencies": {
-    "css-what": "^7.0.0",
-    "entities": "^6.0.1"
+    "css-what": "^8.1.0",
+    "entities": "^9.0.0"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
@@ -108,20 +104,20 @@
     "@tiptap/pm": "^2.27.3",
     "@tiptap/starter-kit": "^2.27.3",
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.6.6",
-    "@vitest/browser-playwright": "^5.1.0",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@types/node": "^26.6.12",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "c8": "^12.0.0",
-    "eslint": "^10.15.0",
-    "fast-check": "^4.10.2",
-    "jsdom": "^31.0.1",
-    "playwright": "^1.65.1",
-    "tsdown": "^0.23.7",
+    "eslint": "^10.17.0",
+    "fast-check": "^4.11.0",
+    "jsdom": "^31.2.0",
+    "playwright": "^1.66.0",
+    "tsdown": "^0.23.10",
     "tsx": "^4.23.15",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
     "zeed": "^1.8.0"
   }
 }
