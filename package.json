@@ -2,6 +2,7 @@
   "name": "zeed-dom",
   "type": "module",
   "version": "0.21.2",
+  "packageManager": "pnpm@12.29.0",
   "description": "🌱 Lightweight offline DOM",
   "author": {
     "name": "Dirk Holtwick",
@@ -58,7 +59,6 @@
   "engines": {
     "node": ">=24.0.0"
   },
-  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "build": "npm run clean && npm run build:tsdown",
     "build:docs": "typedoc src/index.ts",
