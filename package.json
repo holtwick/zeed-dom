@@ -58,6 +58,7 @@
   "engines": {
     "node": ">=24.0.0"
   },
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "build": "npm run clean && npm run build:tsdown",
     "build:docs": "typedoc src/index.ts",
@@ -111,13 +112,13 @@
     "c8": "^12.0.0",
     "eslint": "^10.17.0",
     "fast-check": "^4.11.0",
-    "jsdom": "^31.2.0",
+    "jsdom": "^31.3.0",
     "playwright": "^1.66.0",
     "tsdown": "^0.23.10",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.3",
     "vitest": "^5.1.2",
     "zeed": "^1.8.0"
   }

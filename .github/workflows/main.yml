@@ -15,12 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24.x
-      - run: npm install
-      - run: npm test
-      - run: npm run build
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm run build
 
       # Load the build by package name, with import and with require() of ESM
       - name: Load the build
@@ -35,14 +37,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24.x
+          cache: pnpm
       - uses: oven-sh/setup-bun@v2
-      - run: npm install
+      - run: pnpm install --frozen-lockfile
       # The whole suite with Bun as the runtime
-      - run: npm run test:bun
-      - run: npm run build
+      - run: pnpm run test:bun
+      - run: pnpm run build
       - name: Load the build with Bun
         run: |
           bun -e "const d = require('./dist/index.node.js'); if (!d.parseHTML) process.exit(1)"
@@ -53,13 +57,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24.x
-      - run: npm install
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
 
-      # The browser binaries are cached per Playwright version, there is no
-      # lockfile so the version is read from what npm installed
+      # The browser binaries are cached per Playwright version, read from
+      # what pnpm installed from the lockfile
       - name: Get Playwright version
         id: playwright
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -69,10 +75,10 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
       # The system libraries are not part of the cache
       - if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium firefox webkit
+        run: pnpm exec playwright install-deps chromium firefox webkit
 
       # The whole suite in Chromium, Firefox and WebKit
-      - run: npm run test:browser
+      - run: pnpm run test:browser

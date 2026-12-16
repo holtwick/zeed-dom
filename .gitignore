@@ -1,6 +1,8 @@
 node_modules
-pnpm*
 .pnpm*
+# Only the root lockfile is tracked, the old ones in examples/ and test/ are not
+pnpm-lock.yaml
+!/pnpm-lock.yaml
 dist
 tmp
 *.log
